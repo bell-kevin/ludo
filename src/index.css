@@ -1022,13 +1022,22 @@ select {
     gap: 8px;
     padding: 8px;
   }
-  .seat-dot {
-    width: 24px;
-    height: 24px;
-    border-width: 2px;
+  /* The seat's colour moves to a thick left edge, freeing the dot's width for the controls. */
+  .seat {
+    border-left: 6px solid var(--seat);
   }
-  .seat-kind svg {
+  .seat-off {
+    border-left-color: color-mix(in srgb, var(--seat) 45%, var(--border));
+  }
+  .seat-dot {
     display: none;
+  }
+  .seat-kind svg,
+  .preset svg {
+    display: none;
+  }
+  .seat-kind button {
+    font-size: 0.85rem;
   }
   .segmented button {
     padding: 4px 6px;
