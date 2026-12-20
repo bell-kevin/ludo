@@ -312,6 +312,10 @@ select {
 .logo {
   filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.18));
 }
+.setup-hero .logo {
+  display: block;
+  margin: 0 auto;
+}
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -452,6 +456,20 @@ select {
 @media (orientation: landscape) and (max-height: 480px) {
   :root {
     --topbar: 44px;
+  }
+  /* A phone held sideways: keep the whole panel beside the board without scrolling. */
+  .game .players {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .player-name small {
+    display: none;
+  }
+  .status {
+    margin: 6px 2px;
+  }
+  .turn {
+    padding: 8px 8px 8px 10px;
   }
   .brand span {
     display: none;
