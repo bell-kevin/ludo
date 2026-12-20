@@ -80,7 +80,20 @@ button:disabled {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  /* Side insets keep the notch clear when a phone is held sideways. */
+  padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+/* Top and bottom insets only matter when the game is opened from the home
+   screen; some browsers report a large top inset in an ordinary tab, which
+   left a blank band above the header. */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  .app {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .dialog {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
 }
 
 .topbar {
@@ -431,7 +444,7 @@ select {
   padding: 0 10px 14px;
 }
 .board-wrap {
-  width: min(100%, calc(100dvh - var(--topbar) - 290px), 760px);
+  width: min(100%, calc(100dvh - var(--topbar) - 18rem), 760px);
   min-width: 280px;
   aspect-ratio: 1;
 }
@@ -868,7 +881,6 @@ select {
   background: var(--surface);
   border-radius: 22px 22px 0 0;
   box-shadow: 0 -10px 40px rgb(0 0 0 / 0.3);
-  padding-bottom: env(safe-area-inset-bottom);
   animation: slide-up 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
   outline: none;
 }
