@@ -35,13 +35,15 @@ interface DiceProps {
   rolling: boolean;
   /** Colour of the pips: the player whose die it is. */
   color: string;
+  /** Edge length in pixels; leave out to let the stylesheet size it. */
   size?: number;
 }
 
 /** A 3D die that tumbles while rolling and settles on `value`. */
-export function Dice({ value, rolling, color, size = 64 }: DiceProps) {
+export function Dice({ value, rolling, color, size }: DiceProps) {
   const face = value ?? 6;
-  const style = { '--dice-size': `${size}px`, '--pip': color } as CSSProperties;
+  // Without a size, the stylesheet picks one to suit the screen.
+  const style = { ...(size ? { '--dice-size': `${size}px` } : {}), '--pip': color } as CSSProperties;
   return (
     <div className="dice-scene" style={style} aria-hidden="true">
       <div className={`dice-cube ${rolling ? 'dice-rolling' : ''}`} style={rolling ? undefined : { transform: FACE_ROTATION[face] }}>
