@@ -588,6 +588,10 @@ select {
 .token-movable {
   cursor: pointer;
 }
+/* A neighbouring token on a shared safe square must not intercept a tap. */
+.token:not(.token-movable) {
+  pointer-events: none;
+}
 .token-movable .token-hop {
   animation: bob 1.1s ease-in-out infinite;
 }
