@@ -446,7 +446,7 @@ select {
 .game {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   align-content: start;
   gap: 12px;
@@ -664,6 +664,10 @@ select {
   gap: 12px;
   min-width: 0;
 }
+/* Keep a long player name from pushing the die and board past the viewport. */
+.turn-info > div {
+  min-width: 0;
+}
 .turn-badge {
   flex: none;
   width: 40px;
@@ -778,6 +782,7 @@ select {
   margin: 10px 4px;
   font-weight: 650;
   animation: pop 0.35s ease-out;
+  overflow-wrap: anywhere;
 }
 .status-good {
   color: var(--good);
