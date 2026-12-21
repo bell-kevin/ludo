@@ -3,6 +3,7 @@ import { Bot, ChevronDown, Dices, Play, RotateCcw, User, Users, X } from 'lucide
 import type { AiLevel, Color } from '../engine/types.ts';
 import { COLORS, DEFAULT_RULES } from '../engine/types.ts';
 import { PALETTE } from '../lib/colors.ts';
+import { validSetup } from '../lib/validateSave.ts';
 import { load, save } from '../lib/storage.ts';
 import type { Seat, Setup } from '../hooks/useGame.ts';
 import { defaultName } from '../hooks/useGame.ts';
@@ -30,7 +31,8 @@ interface Props {
 export function SetupScreen({ onStart, onResume, resumeLabel }: Props) {
   const [setup, setSetup] = useState<Setup>(() => {
     const saved = load<Setup>(KEY, DEFAULT_SETUP);
-    return { ...DEFAULT_SETUP, ...saved, rules: { ...DEFAULT_RULES, ...saved.rules } };
+    const setup = { ...saved, rules: { ...DEFAULT_RULES, ...saved.rules } };
+    return validSetup(setup) ? setup : DEFAULT_SETUP;
   });
   const [showRules, setShowRules] = useState(false);
 

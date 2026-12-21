@@ -13,6 +13,7 @@ import type { Tone } from '../lib/messages.ts';
 import type { Settings } from '../lib/settings.ts';
 import { timing } from '../lib/settings.ts';
 import { buzz, sounds } from '../lib/sound.ts';
+import { canResume } from '../lib/validateSave.ts';
 import { loadRaw, remove, save } from '../lib/storage.ts';
 
 export interface Seat {
@@ -39,8 +40,7 @@ const SAVE_KEY = 'ludo:game';
 
 export function loadSavedGame(): Saved | null {
   const saved = loadRaw<Saved>(SAVE_KEY);
-  if (!saved || saved.version !== 1 || !saved.game || saved.game.phase === 'over') return null;
-  return saved;
+  return saved?.version === 1 && canResume(saved.game, saved.setup) ? saved : null;
 }
 
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -199,6 +199,8 @@ export function useGame(settings: Settings) {
     const t = timing(settingsRef.current.speed);
     setBusy(true);
     setRolling(true);
+    // A previous bonus or retry no longer applies once the die is rolling.
+    setMessage(null);
     sounds.roll();
     later(
       () => {
